@@ -1,59 +1,116 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Clipper</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  background: #090b12;
+  padding: 24px;
+  background: #080910;
   color: white;
   font-family: Arial, sans-serif;
-  padding: 25px;
 }
+
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-.logo { font-size: 25px; font-weight: bold; }
-.logo span { color: #8265ff; }
-.card {
-  background: #151824;
-  border: 1px solid #292e40;
-  border-radius: 16px;
-  padding: 22px;
-  margin-top: 25px;
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
 }
-h1 { font-size: 32px; }
-p { color: #a5abc0; }
+
+.logo span {
+  color: #9565ff;
+}
+
+.card {
+  background: #151522;
+  border: 1px solid #29283e;
+  border-radius: 18px;
+  padding: 24px;
+  margin-top: 24px;
+}
+
+h1 {
+  font-size: 34px;
+}
+
+p {
+  color: #a6a5b8;
+  line-height: 1.5;
+}
+
 .upload {
-  border: 2px dashed #6653d9;
-  border-radius: 14px;
+  border: 2px dashed #7956e9;
+  border-radius: 15px;
   padding: 35px 15px;
   text-align: center;
   margin-top: 20px;
 }
+
 button {
-  background: #7659f5;
-  border: 0;
+  background: #8055f5;
+  border: none;
   border-radius: 10px;
   color: white;
-  padding: 14px 20px;
+  padding: 14px 22px;
   font-weight: bold;
   cursor: pointer;
 }
-input { max-width: 100%; }
-video { width: 100%; margin-top: 15px; border-radius: 12px; }
+
+select {
+  padding: 12px;
+  border-radius: 8px;
+  background: #242438;
+  color: white;
+  border: 1px solid #444;
+}
+
+input {
+  max-width: 100%;
+}
+
+video {
+  width: 100%;
+  margin-top: 15px;
+  border-radius: 12px;
+}
+
 .features {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+  gap: 15px;
+}
+
+.feature {
+  background: #222237;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+@media(max-width:600px) {
+  body {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -63,12 +120,14 @@ video { width: 100%; margin-top: 15px; border-radius: 12px; }
 
 <section class="card">
   <h1>Turn long videos into short clips.</h1>
-  <p>Your video creation workspace.</p>
+  <p>Your AI-powered video creation workspace.</p>
 
   <div class="upload">
     <h2>🎬 Upload your video</h2>
     <p>Select a video from your device.</p>
+
     <input type="file" id="videoFile" accept="video/*">
+
     <div id="preview"></div>
   </div>
 </section>
@@ -76,12 +135,15 @@ video { width: 100%; margin-top: 15px; border-radius: 12px; }
 <section class="card">
   <h2>Clip Settings</h2>
   <p>Choose your preferred platform.</p>
+
   <select id="platform">
     <option>TikTok</option>
     <option>Instagram Reels</option>
     <option>YouTube Shorts</option>
   </select>
+
   <br><br>
+
   <button onclick="alert('AI processing will be connected in the next development stage.')">
     ✨ Generate Clips
   </button>
@@ -89,21 +151,29 @@ video { width: 100%; margin-top: 15px; border-radius: 12px; }
 
 <section class="card">
   <h2>Your Workspace</h2>
+
   <div class="features">
-    <div>🎥 Video Upload</div>
-    <div>🤖 AI Clipping</div>
-    <div>📝 Captions</div>
-    <div>📊 Analytics</div>
+    <div class="feature">🎥 Video Upload</div>
+    <div class="feature">🤖 AI Clipping</div>
+    <div class="feature">📝 Captions</div>
+    <div class="feature">📊 Analytics</div>
   </div>
 </section>
 
 <script>
 document.getElementById('videoFile').addEventListener('change', function(e) {
   const file = e.target.files[0];
+
   if (!file) return;
+
   const url = URL.createObjectURL(file);
-  document.getElementById('preview').innerHTML =
-    '<video controls src="' + url + '"></video>';
+
+  const video = document.createElement('video');
+  video.controls = true;
+  video.src = url;
+
+  const preview = document.getElementById('preview');
+  preview.replaceChildren(video);
 });
 </script>
 

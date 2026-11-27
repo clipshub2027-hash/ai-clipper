@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Clipper</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #090b12;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 25px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 25px; font-weight: bold; }
+.logo span { color: #8265ff; }
+.card {
+  background: #151824;
+  border: 1px solid #292e40;
+  border-radius: 16px;
+  padding: 22px;
+  margin-top: 25px;
+}
+h1 { font-size: 32px; }
+p { color: #a5abc0; }
+.upload {
+  border: 2px dashed #6653d9;
+  border-radius: 14px;
+  padding: 35px 15px;
+  text-align: center;
+  margin-top: 20px;
+}
+button {
+  background: #7659f5;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  padding: 14px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+input { max-width: 100%; }
+video { width: 100%; margin-top: 15px; border-radius: 12px; }
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap: 12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AI <span>CLIPPER</span></div>
+  <div>✦ AI Studio</div>
+</header>
+
+<section class="card">
+  <h1>Turn long videos into short clips.</h1>
+  <p>Your video creation workspace.</p>
+
+  <div class="upload">
+    <h2>🎬 Upload your video</h2>
+    <p>Select a video from your device.</p>
+    <input type="file" id="videoFile" accept="video/*">
+    <div id="preview"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Clip Settings</h2>
+  <p>Choose your preferred platform.</p>
+  <select id="platform">
+    <option>TikTok</option>
+    <option>Instagram Reels</option>
+    <option>YouTube Shorts</option>
+  </select>
+  <br><br>
+  <button onclick="alert('AI processing will be connected in the next development stage.')">
+    ✨ Generate Clips
+  </button>
+</section>
+
+<section class="card">
+  <h2>Your Workspace</h2>
+  <div class="features">
+    <div>🎥 Video Upload</div>
+    <div>🤖 AI Clipping</div>
+    <div>📝 Captions</div>
+    <div>📊 Analytics</div>
+  </div>
+</section>
+
+<script>
+document.getElementById('videoFile').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  document.getElementById('preview').innerHTML =
+    '<video controls src="' + url + '"></video>';
+});
+</script>
+
+</body>
+</html>
